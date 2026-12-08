@@ -185,6 +185,8 @@ class MyPlugin(Plugin):
         friendly_name = proc_info.friendly_name
         result_id = str(uuid.uuid4())
         exec_path = self._format_app_path(proc_info.exe_path) or proc_info.name
+        # Running PIDs are transient OS process instances; omit restore so stale PIDs
+        # are never persisted to Homepage/hotkeys or matched to a reused PID later.
         return Result(
             title=self._t("process_title", friendly_name=friendly_name, pid=str(proc_info.pid)),
             sub_title=exec_path,
