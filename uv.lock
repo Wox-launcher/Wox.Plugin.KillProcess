@@ -4,7 +4,7 @@ requires-python = ">=3.10"
 
 [[package]]
 name = "killprocess"
-version = "0.0.2"
+version = "0.0.5"
 source = { virtual = "." }
 dependencies = [
     { name = "wox-plugin" },
