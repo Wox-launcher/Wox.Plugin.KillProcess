@@ -24,6 +24,12 @@ from wox_plugin import (
 
 from .process_name_resolver import ProcessNameResolver
 
+TERMINATE_SVG = (
+    '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"'
+    ' fill="none" stroke="var(--wox-theme-icon-color)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'
+    '<circle cx="12" cy="12" r="9"/><path d="m9 9 6 6M15 9l-6 6"/></svg>'
+)
+
 _RESULT_LIMIT = 20
 _I18N_DEFAULTS = {
     "process_title": "{friendly_name}",
@@ -195,6 +201,7 @@ class MyPlugin(Plugin):
             actions=[
                 ResultAction(
                     name="i18n:kill_action",
+                    icon=WoxImage.new_svg(TERMINATE_SVG),
                     context_data={"pid": str(proc_info.pid)},
                     prevent_hide_after_action=True,
                     action=self.action,
