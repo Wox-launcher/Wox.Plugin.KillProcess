@@ -38,8 +38,8 @@ build: lint format
 	rm -rf $(DIST_DIR)/dependencies/bin
 	printf '%s\n' 'import os' 'import sys' '' '# Add dependencies directory to Python path' 'deps_dir = os.path.join(os.path.dirname(__file__), "dependencies")' 'if deps_dir not in sys.path:' '    sys.path.insert(0, deps_dir)' '' '# Import your actual plugin code' 'from .killprocess.main import plugin' '' '__all__ = ["plugin"]' > $(DIST_DIR)/__init__.py
 	cp plugin.json $(DIST_DIR)/plugin.json
-	mkdir -p $(DIST_DIR)/image
-	cp image/* $(DIST_DIR)/image/
+	mkdir -p $(DIST_DIR)/images
+	cp images/app.svg $(DIST_DIR)/images/app.svg
 
 test:
 	uv run python -m unittest tests/test_friendly_names.py

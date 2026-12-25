@@ -11,7 +11,7 @@
     "Runtime": "python",
     "Website": "https://github.com/Wox-Launcher/Wox.Plugin.KillProcess",
     "Entry": "killprocess/main.py",
-    "Icon": "relative:image/app.png",
+    "Icon": "relative:images/app.svg",
     "SupportedOS": [
         "windows",
         "linux",
