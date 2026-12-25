@@ -8,6 +8,9 @@
     "Author": "Wox-Launcher",
     "Version": "0.0.7",
     "MinWoxVersion": "2.5.2",
+    "Lifecycle": {
+        "Mode": "on_demand"
+    },
     "Runtime": "python",
     "Website": "https://github.com/Wox-Launcher/Wox.Plugin.KillProcess",
     "Entry": "killprocess/main.py",
